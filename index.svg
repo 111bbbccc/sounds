@@ -1,34 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%" style="background:#0a0b10">
-  <title>Soundboard</title>
-  <foreignObject x="0" y="0" width="100%" height="100%">
-    <html:div style="width:100%;height:100%;display:flex;flex-direction:column;background:#0a0b10;color:#a99bff;font:13px system-ui,sans-serif;">
-      <html:iframe id="board" title="Soundboard" allow="autoplay" style="display:block;flex:1;min-height:0;width:100%;border:0;"></html:iframe>
-      <html:div style="padding:6px 12px;text-align:center;">
-        <html:a id="open" href="./index.html" target="_blank" rel="noopener" style="color:#a99bff;">Open soundboard directly</html:a>
-      </html:div>
-    </html:div>
-  </foreignObject>
-  <script type="application/ecmascript"><![CDATA[
-    (() => {
-      // jsDelivr serves HTML as plain text. Load the actual hosted HTML instead.
-      // Set a full GitHub Pages URL here only if you use a custom domain.
-      const override = '';
-      const here = new URL(window.location.href);
-      let target = override || new URL('./index.html', here).href;
-      if (!override && here.hostname === 'cdn.jsdelivr.net') {
-        const match = here.pathname.match(/^\/gh\/([^/]+)\/([^/@]+)(?:@[^/]+)?\//);
-        if (match) {
-          const owner = decodeURIComponent(match[1]);
-          const repo = decodeURIComponent(match[2]);
-          if (/^[a-zA-Z0-9-]+$/.test(owner) && /^[a-zA-Z0-9_.-]+$/.test(repo)) {
-            const root = repo.toLowerCase() === (owner + '.github.io').toLowerCase();
-            target = `https://${owner}.github.io/${root ? '' : encodeURIComponent(repo) + '/'}index.html`;
-          }
-        }
-      }
-      document.getElementById('open').setAttribute('href', target);
-      document.getElementById('board').setAttribute('src', target);
-    })();
-  ]]></script>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="background:#0a0b10">
+<title>Soundboard</title>
+<rect width="100%" height="100%" fill="#0a0b10"/>
+<foreignObject x="0" y="0" width="100%" height="100%">
+<div xmlns="http://www.w3.org/1999/xhtml" class="svg-host" style="width:100%;height:100%;overflow:auto;">
+<style><![CDATA[
+:root{--bg:#0a0b10;--panel:#14161e;--line:#292c39;--text:#f3f4fa;--muted:#9599ae;--accent:#a99bff;--green:#67e8ae}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#201b3c 0,transparent 43%),var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:4px}button:disabled{opacity:.45;cursor:default}.wrap{max-width:1120px;margin:auto;padding:30px 28px 42px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-1px;font-size:28px;margin:0}.logo{width:44px;height:44px;display:grid;place-items:center;background:linear-gradient(145deg,#b9abff,#7557eb);border-radius:14px;color:#151029;box-shadow:0 6px 25px #8b6fff30}.logo svg{width:24px}.status{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#12141c;padding:7px 12px;border-radius:100px;color:var(--muted);font-size:12px}.dot{width:7px;height:7px;background:#e1b76a;border-radius:50%}.status.ready .dot{background:var(--green)}.status.error .dot{background:#ff8299}.controls{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px 18px;margin-bottom:28px}.setting{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px}.setting input{width:100px;accent-color:var(--accent);cursor:pointer}.setting select{background:#191b25;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px}.control{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:10px;background:#1c1e29;padding:9px 13px;font-size:12px;font-weight:650;white-space:nowrap}.control:hover:not(:disabled){background:#2a2b3c;border-color:#57536c}.control.on{color:var(--accent);border-color:var(--accent);background:#29223e}.stop{margin-left:auto;color:#ffb2bd}.notice{color:#ff9eae;font-size:12px;margin:0 0 16px;overflow-wrap:anywhere}.notice:empty{display:none}.library-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:0 0 18px;flex-wrap:wrap}.library-head h2{margin:0;font-size:19px;letter-spacing:-.5px}.count{color:var(--muted);font-size:12px;margin-left:8px;font-weight:400}.tools{display:flex;gap:8px;align-items:center}.search{width:clamp(130px,24vw,250px);background:#14161e;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 13px}.search::placeholder{color:#777c92}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:22px 12px}.pad{background:transparent;border:0;min-width:0;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:11px;text-align:center}.circle{width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#39314f,#211d33 75%);border:1px solid #55476f;display:grid;place-items:center;color:var(--accent);box-shadow:inset 0 0 0 5px #17152250;transition:.18s}.circle svg{width:30px;height:30px}.pad:hover .circle{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 6px 24px #a99bff25}.pad:active .circle{transform:scale(.94)}.pad.active .circle{background:var(--accent);color:#171127;box-shadow:0 0 24px #a99bff65}.name{max-width:100%;overflow-wrap:anywhere;font-weight:650;font-size:12px;line-height:1.35}.ext{font:10px ui-monospace,monospace;letter-spacing:1px;color:var(--muted);margin-top:-6px}.empty{padding:42px 18px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted);grid-column:1/-1}.empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:6px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px;color:#85899d;font-size:11px}.foot code{color:var(--accent)}@media(max-width:600px){.wrap{padding:20px 14px 30px}.brand{font-size:22px}.status{font-size:10px}.controls{gap:10px;padding:12px}.stop{margin-left:0}.grid{grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:14px 7px}.circle{width:68px;height:68px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.svg-host{background:radial-gradient(ellipse at 80% 0%,#201b3c 0,transparent 43%),var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,sans-serif;}]]></style>
+<main class="wrap">
+<header class="top"><h1 class="brand"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 10v4m4-7v10m4-14v18m4-14v10m4-7v4"/></svg></span>Soundboard</h1><div id="status" class="status" role="status"><span class="dot"></span><span id="statusText">Starting…</span></div></header>
+<section class="controls" aria-label="Sound controls"><label class="setting">Volume <input id="volume" type="range" min="0" max="100" value="80"/><span id="volText">80%</span></label><button class="control" id="mute" aria-pressed="false">Mute</button><label class="setting">Speed <select id="speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected="selected">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button class="control" id="loop" aria-pressed="false">↻ Loop: Off</button><button class="control stop" id="stop" disabled="disabled">■ Stop</button></section><div id="notice" class="notice" role="alert"></div>
+<section aria-label="Sound library"><div class="library-head"><h2>Sounds <span id="count" class="count">—</span></h2><div class="tools"><input id="search" class="search" type="search" placeholder="Search sounds…" aria-label="Search sounds"/><button class="control" id="refresh" title="Refresh library" aria-label="Refresh library">↻</button></div></div><div id="grid" class="grid"><div class="empty">Open this SVG directly in a browser. If this message remains, scripts are blocked by the host or viewer.</div></div></section>
+<footer class="foot"><span id="source">Source: <code>sounds/</code></span><span>Click a sound to play · ESC to stop</span></footer><audio id="audio" preload="none"></audio></main>
+
+</div></foreignObject>
+<script type="application/ecmascript"><![CDATA[
+'use strict';
+// Standard GitHub Pages URLs are auto-detected. Set owner/repo for a custom domain or local test.
+const CONFIG = { owner: '', repo: '', branch: '', folder: 'sounds' };
+const $ = id => document.getElementById(id);
+const makeElement = tag => document.createElementNS('http://www.w3.org/1999/xhtml',tag);
+const audio = $('audio');
+const state = { sounds: [], current: null, loading: false };
+const extensions = /\.(mp3|wav|ogg|oga|m4a|aac|flac|opus|webm|aiff|aif)$/i;
+const playIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5a1 1 0 0 1 1.5-.86l11 6.5a1 1 0 0 1 0 1.72l-11 6.5A1 1 0 0 1 8 18.5z"/></svg>';
+function repository(){
+ const cdn=location.hostname==='cdn.jsdelivr.net' && location.pathname.match(/^\/gh\/([^/]+)\/([^/@]+)(?:@([^/]+))?\//);
+ const host=location.hostname.match(/^([^.]+)\.github\.io$/i);
+ const owner=CONFIG.owner||(cdn?decodeURIComponent(cdn[1]):host?.[1]);
+ const repo=CONFIG.repo||(cdn?decodeURIComponent(cdn[2]):host?(location.pathname.split('/').filter(Boolean).find(p=>! /\.(html|svg)$/i.test(p))||`${owner}.github.io`):'');
+ const branch=CONFIG.branch||(cdn&&cdn[3]?decodeURIComponent(cdn[3]):'');
+ return {owner,repo,branch};
+}
+function repoInfo(){const r=repository();if(!r.owner||!r.repo)throw Error('Open this file through jsDelivr or GitHub Pages, or set owner and repo in CONFIG.');return r;}
+function setStatus(text,kind=''){ $('statusText').textContent=text;$('status').className='status '+kind; }
+function empty(title,detail=''){const box=makeElement('div');box.className='empty';const h=makeElement('strong');h.textContent=title;box.append(h,document.createTextNode(detail));$('grid').replaceChildren(box);}
+function render(){const query=$('search').value.trim().toLowerCase();const filtered=state.sounds.filter(s=>s.name.toLowerCase().includes(query));$('count').textContent=query?`${filtered.length} / ${state.sounds.length}`:`${state.sounds.length} sounds`;if(!filtered.length){empty(query?'No matching sounds':'No sounds yet',query?'Try a different search.':'Add audio files to the sounds/ folder in your repository.');return;}const frag=document.createDocumentFragment();for(const s of filtered){const b=makeElement('button');b.type='button';b.className='pad';b.dataset.path=s.path;b.title=s.filename;b.setAttribute('aria-label',`Play ${s.name}`);const circle=makeElement('span');circle.className='circle';circle.innerHTML=playIcon;const name=makeElement('span');name.className='name';name.textContent=s.name;const ext=makeElement('span');ext.className='ext';ext.textContent=s.ext.toUpperCase();b.append(circle,name,ext);b.addEventListener('click',()=>selectSound(s));frag.append(b);} $('grid').replaceChildren(frag);sync();}
+async function load(){if(state.loading)return;state.loading=true;$('refresh').disabled=true;setStatus('Loading library');try{const {owner,repo,branch}=repoInfo();$('source').textContent=`Source: ${owner}/${repo}/${CONFIG.folder}/`;const path=CONFIG.folder.split('/').map(encodeURIComponent).join('/');const url=new URL(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}`);if(branch)url.searchParams.set('ref',branch);const res=await fetch(url,{headers:{Accept:'application/vnd.github+json'},cache:'no-cache'});if(res.status===403||res.status===429)throw Error('GitHub API rate limit or access restriction. Try again later.');if(res.status===404)throw Error('Repository or sounds folder not found. Check that it is public and contains audio files.');if(!res.ok)throw Error(`GitHub returned HTTP ${res.status}.`);const data=await res.json();if(!Array.isArray(data))throw Error('The sounds path is not a folder.');state.sounds=data.filter(f=>f.type==='file'&&extensions.test(f.name)).map(f=>({name:f.name.replace(extensions,''),filename:f.name,ext:f.name.split('.').pop(),path:f.path,url:(location.hostname==='cdn.jsdelivr.net'?`https://cdn.jsdelivr.net/gh/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}${branch?'@'+encodeURIComponent(branch):''}/${f.path.split('/').map(encodeURIComponent).join('/')}`:f.download_url)||new URL(f.path.split('/').map(encodeURIComponent).join('/'),location.href).href})).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}));setStatus('Library ready','ready');render();}catch(e){setStatus('Library unavailable','error');if(!state.sounds.length)empty('Could not load sounds',e.message);else $('notice').textContent=e.message;}finally{state.loading=false;$('refresh').disabled=false;sync();}}
+function sync(){const playing=!!state.current&&!audio.paused&&!audio.ended;$('stop').disabled=!state.current;document.querySelectorAll('.pad').forEach(b=>{b.classList.toggle('active',playing&&b.dataset.path===state.current?.path);});}
+let playRequest=0;
+async function selectSound(s){const request=++playRequest;$('notice').textContent='';audio.pause();state.current=s;sync();audio.src=s.url;audio.playbackRate=Number($('speed').value);try{await audio.play();}catch(e){if(request===playRequest&&e.name!=='AbortError'){$('notice').textContent='Unable to play this sound. Check the file format and try again.';state.current=null;}}sync();}
+function stop(){++playRequest;audio.pause();audio.removeAttribute('src');state.current=null;audio.load();sync();}
+$('stop').onclick=stop;$('refresh').onclick=load;$('search').oninput=render;audio.volume=.8;audio.loop=false;
+function muteUI(){$('mute').classList.toggle('on',audio.muted);$('mute').textContent=audio.muted?'Unmute':'Mute';$('mute').setAttribute('aria-pressed',String(audio.muted));}
+$('volume').oninput=()=>{audio.volume=Number($('volume').value)/100;if(audio.muted){audio.muted=false;muteUI();}$('volText').textContent=$('volume').value+'%';};$('mute').onclick=()=>{audio.muted=!audio.muted;muteUI();};$('speed').onchange=()=>{audio.playbackRate=Number($('speed').value);};$('loop').onclick=()=>{audio.loop=!audio.loop;$('loop').classList.toggle('on',audio.loop);$('loop').textContent=audio.loop?'↻ Loop: On':'↻ Loop: Off';$('loop').setAttribute('aria-pressed',String(audio.loop));};
+['play','pause','playing'].forEach(e=>audio.addEventListener(e,sync));audio.addEventListener('ended',()=>{state.current=null;sync();});audio.addEventListener('error',()=>{if(state.current)$('notice').textContent='Audio could not be loaded. The file may be missing or unsupported by this browser.';state.current=null;sync();});document.addEventListener('keydown',e=>{if(e.key==='Escape')stop();});sync();load();
+]]></script>
 </svg>
